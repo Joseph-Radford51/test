@@ -43,6 +43,7 @@ class TEST
 
     TEST()
     {
+        
         Image image = LoadImage ("Graphics/test.png");
         texture = LoadTextureFromImage(image);
         UnloadImage(image);
@@ -59,18 +60,26 @@ class TEST
         }
 };
 
-int test() // not showing new screen and NOT CLOSING when instructed. be careful on testing
+
+int test() // not showing new screen 
 {
  
-    TEST test = TEST();
+    
+    
     while (WindowShouldClose() == false){
+
+
         BeginDrawing();
-            test.Draw();
+            ClearBackground(BLACK);
             DrawText(TextFormat("Test Success!"), 500, 400, 50, WHITE);
 
             EndDrawing();
     }
-};
+
+    CloseWindow();
+    return 0;
+
+} 
 
 int main () {
 
@@ -85,11 +94,16 @@ int main () {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "My first RAYLIB program!");
     SetTargetFPS(60);
 
+    InitAudioDevice();
+
+    Music music = LoadMusicStream("resources/titlecard.mp3");
+    PlayMusicStream(music);
+
     Castle castle = Castle();
 
     while (WindowShouldClose() == false){
    
-        
+        UpdateMusicStream(music);
         BeginDrawing();
             ClearBackground(green);
             castle.Draw();
@@ -99,6 +113,9 @@ int main () {
 
         EndDrawing();
     }
+    UnloadMusicStream(music);
+
+    CloseAudioDevice();
 
     CloseWindow();
 }
