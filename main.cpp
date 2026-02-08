@@ -1,5 +1,6 @@
 #include <iostream>
 #include <raylib.h>
+#include <deque>
 
 
 Color green {173, 204, 96, 255};
@@ -10,6 +11,7 @@ using namespace std;
 
 int CellSize = 30;
 int CellCount = 25;
+
 
 class Castle
 {
@@ -35,60 +37,16 @@ class Castle
         }
 };
 
-class TEST
-{
-    public:
-    Vector2 position;
-    Texture2D texture;
 
-    TEST()
-    {
-        
-        Image image = LoadImage ("Graphics/test.png");
-        texture = LoadTextureFromImage(image);
-        UnloadImage(image);
-    }
-
-    ~TEST()
-    {
-        UnloadTexture(texture);
-    }
-
-    void Draw()
-        {
-            DrawTexture(texture, position.x*CellSize, position.y*CellSize, WHITE);
-        }
-};
-
-
-int test() // not showing new screen 
-{
- 
-    
-    
-    while (WindowShouldClose() == false){
-
-
-        BeginDrawing();
-            ClearBackground(BLACK);
-            DrawText(TextFormat("Test Success!"), 500, 400, 50, WHITE);
-
-            EndDrawing();
-    }
-
-    CloseWindow();
-    return 0;
-
-} 
 
 int main () {
 
     const int SCREEN_WIDTH = 1920;
     const int SCREEN_HEIGHT = 1080;
-    string input;
     
 
-    cout << "Hello World" << endl;
+    string input;
+    Vector2 dudeposition {(float)SCREEN_WIDTH/2, (float) SCREEN_HEIGHT/2};
 
     SetConfigFlags(FLAG_FULLSCREEN_MODE);
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "My first RAYLIB program!");
@@ -100,17 +58,21 @@ int main () {
     PlayMusicStream(music);
 
     Castle castle = Castle();
+   
 
     while (WindowShouldClose() == false){
    
+            if(IsKeyDown(KEY_RIGHT)) dudeposition.x +=2.0;
+            if(IsKeyDown(KEY_LEFT)) dudeposition.x -=2.0;
+            if(IsKeyDown(KEY_UP)) dudeposition.y -=2.0;
+            if(IsKeyDown(KEY_DOWN)) dudeposition.y +=2.0;
+
         UpdateMusicStream(music);
         BeginDrawing();
-            ClearBackground(green);
-            castle.Draw();
-            DrawText(TextFormat("Press X to Start"), 200, 160, 40, BLACK);
-           if(IsKeyDown(KEY_X)) test();
-           
-
+        castle.Draw();
+        DrawRectangle(dudeposition.x, dudeposition.y, 40, 40, BLACK);
+   
+    
         EndDrawing();
     }
     UnloadMusicStream(music);
@@ -119,3 +81,4 @@ int main () {
 
     CloseWindow();
 }
+
